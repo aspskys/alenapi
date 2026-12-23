@@ -20,6 +20,9 @@
 
 FROM --platform=$BUILDPLATFORM rust:1-bookworm AS builder
 WORKDIR /build
+# 本机 Docker 内存有限，限制并行编译任务避免 OOM
+ARG CARGO_BUILD_JOBS=2
+ENV CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS}
 
 # 可选：容器内 cargo 拉取 crates.io 走宿主代理（按需传入，默认不用）：
 #   docker build --build-arg HTTP_PROXY=http://host.docker.internal:7890 \
